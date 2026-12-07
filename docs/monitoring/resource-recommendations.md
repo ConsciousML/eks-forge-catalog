@@ -28,10 +28,10 @@ Open [`manifests/podinfo/podinfo-deployment.yaml`](https://github.com/ConsciousM
           resources:
             requests:
               cpu: 50m
-              memory: 35M
+              memory: 100M
             limits:
               cpu: 50m
-              memory: 35M
+              memory: 100M
 ```
 
 Notice these are the current values the dashboard shows. Goldilocks only displays recommendations: the `requests` and `limits` of `podinfo` change when this file changes.
