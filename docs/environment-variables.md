@@ -80,13 +80,11 @@ Set to `true` to deploy the [`gpu` optional feature](../units/features/gpu/), an
 
 Every optional feature has a `FEATURE_<NAME>_ENABLED` toggle. The `FEATURE_` prefix is reserved for these toggles, since CI exports every GitHub Actions variable starting with it. The [Feature Toggles Bootstrap](../pipelines/bootstrap/feature_toggles/) pushes the enabled toggles to GitHub Actions variables, so CI deploys the same features.
 
-A disabled feature is no longer generated, so it can't be destroyed afterwards. Destroy it while it's still enabled, then unset the variable and rerun the Feature Toggles Bootstrap:
-```bash
-cd pipelines/dev/eks/stack/.terragrunt-stack/gpu && terragrunt run --all destroy
-```
 ```bash
 export FEATURE_GPU_ENABLED=true
 ```
+
+To turn the feature off, follow [Disable an Optional Feature](/docs/optional-features/disable-an-optional-feature/).
 
 ## `TG_ENVIRONMENT` and `TG_ENVIRONMENT_ALIAS`
 
