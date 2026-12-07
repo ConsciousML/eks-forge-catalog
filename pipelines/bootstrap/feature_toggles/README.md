@@ -12,7 +12,7 @@ First, set the toggle of each feature you want to `true` in your `.env` file, as
 export FEATURE_GPU_ENABLED=true
 ```
 
-To disable a feature, destroy it first, as described in its reference. Then remove its line from your `.env` file and unset it in your shell:
+To disable a feature, destroy it first, then remove its line from your `.env` file, unset it in your shell, and run this guide, as described in [Disable an Optional Feature](/docs/optional-features/disable-an-optional-feature/):
 ```bash
 unset FEATURE_GPU_ENABLED
 ```
@@ -35,4 +35,4 @@ gh variable list
 
 You should see a `FEATURE_<NAME>_ENABLED` variable for each feature you enabled, and none for the others.
 
-For more information, read the [`github_variables`](/docs/reference/terraform_modules/github_variables/) module reference.
+For more information, read the [Feature Toggles](/docs/reference/bootstrap/feature_toggles/) bootstrap reference.

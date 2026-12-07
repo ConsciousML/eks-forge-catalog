@@ -8,7 +8,7 @@ These quotas are account-wide. If they're already managed elsewhere (another tea
 :::
 
 :::warning
-This guide needs to be performed only once per AWS account, from your [catalog repository fork](/docs/quickstart/installation/#fork-the-eks-forge-catalog), before running the [deployment](/docs/quickstart/deployment/).
+This guide needs to be performed once per AWS account, from your [catalog repository fork](/docs/quickstart/installation/#fork-the-eks-forge-catalog), before running the [deployment](/docs/quickstart/deployment/). Run it again after you enable the [`gpu` feature](/docs/optional-features/), with [`FEATURE_GPU_ENABLED`](/docs/reference/environment_variable/#feature_gpu_enabled) set to `true`.
 :::
 
 EKS Forge's EC2 usage exceeds a new account's default quotas (5 vCPU for both On-Demand and Spot Standard instances). Without enough headroom, [deployment](/docs/quickstart/deployment/) fails because AWS can't allocate enough instances.
