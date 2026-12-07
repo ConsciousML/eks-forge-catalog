@@ -42,9 +42,13 @@ done
 Notice each line prints `500`. Leave the loop running and move on.
 
 ## Watch the Alert Fire
-Open `https://prometheus.private.dev.<base_domain>` and click **Alerts**. Type `PodinfoAvailabilityBudgetBurn` in the search bar. Within a few minutes, you should see it **Firing** twice: once with `severity="critical"`, and once with `severity="warning"`.
+Open `https://prometheus.private.dev.<base_domain>` and click **Alerts**. Type `PodinfoAvailabilityBudgetBurn` in the search bar. About 4 minutes after the first `500`, you should see it **Firing** twice: once with `severity="critical"`, and once with `severity="warning"`.
 
-Podinfo has a 99% availability objective. Its requests now fail far faster than that allows, so both alerts fire.
+Podinfo has a 99% availability objective. Its requests, counted at its load balancer, now fail far faster than that allows, so both alerts fire. They take a few minutes because the load balancer's metrics reach Prometheus 3 to 5 minutes late.
+
+:::note
+On a `dev` cluster that has never served a `5xx`, the alerts can take up to about 15 minutes longer: the load balancer's error metric only starts to exist with its first error, and it takes a while to show up in Prometheus. Keep refreshing.
+:::
 
 Open the `#dev-slo-critical` channel of your Slack workspace. You should see a message from the `alertmanager` app with this title:
 ```text
@@ -70,7 +74,7 @@ Open the incident and click **Acknowledge**, in the web UI or in the app. Its st
 ## Stop the Failure
 If the loop is still running, stop it with `Ctrl+C`.
 
-The alerts resolve on their own once podinfo's failure rate drops, about 30 minutes after the last failed request. Slack then posts a `[RESOLVED]` message in both channels, and PagerDuty resolves the incident. You don't need to wait for it.
+The alerts resolve on their own once podinfo's failure rate drops, about 6 minutes after the last failed request. Slack then posts a `[RESOLVED]` message in both channels, and PagerDuty resolves the incident. You don't need to wait for it.
 
 ## Turn Paging Off
 Remove the `PAGERDUTY_ENABLED` line from your `.env` file and unset it in your shell:
