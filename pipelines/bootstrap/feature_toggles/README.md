@@ -35,4 +35,4 @@ gh variable list
 
 You should see a `FEATURE_<NAME>_ENABLED` variable for each feature you enabled, and none for the others.
 
-For more information, read the [`github_variables`](/docs/reference/terraform_modules/github_variables/) module reference.
+For more information, read the [Feature Toggles](/docs/reference/bootstrap/feature_toggles/) bootstrap reference.

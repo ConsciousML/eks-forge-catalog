@@ -74,7 +74,7 @@ export PAGERDUTY_ENABLED=true
 
 ## `FEATURE_GPU_ENABLED`
 
-**Used by**: [`pipelines/dev/eks/stack/terragrunt.stack.hcl`](../pipelines/dev/eks/stack/terragrunt.stack.hcl) and [`pipelines/bootstrap/feature_toggles/`](../pipelines/bootstrap/feature_toggles/) (optional)
+**Used by**: [`pipelines/dev/eks/stack/terragrunt.stack.hcl`](../pipelines/dev/eks/stack/terragrunt.stack.hcl) [`pipelines/bootstrap/feature_toggles/`](../pipelines/bootstrap/feature_toggles/), and [`pipelines/bootstrap/aws_service_quotas/`](../pipelines/bootstrap/aws_service_quotas/) (optional)
 
 Set to `true` to deploy the [`gpu` optional feature](../units/features/gpu/), and to have the [AWS Service Quotas Bootstrap](../pipelines/bootstrap/aws_service_quotas/) request its G and VT Spot and On-Demand quotas. Defaults to `false`, so the stack deploys core only. `terragrunt stack generate` keeps the directory of a feature generated earlier, so run `terragrunt stack clean` after changing this variable, as in [Run the Terragrunt Stack](/docs/quickstart/deployment/#run-the-terragrunt-stack).
 
