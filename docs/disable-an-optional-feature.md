@@ -6,7 +6,7 @@ The examples disable `gpu`. For another feature, replace `gpu` and `GPU` with it
 
 ## Turn the Toggle Off
 
-Remove the `FEATURE_GPU_ENABLED` line from your `.env` file, and unset it in your shell:
+Each fork has its own `.env` file. Remove the `FEATURE_GPU_ENABLED` line from the `.env` file of each fork you disable the feature in: your catalog fork for `dev`, your live fork for `staging` and `prod`. Then unset it in your shell:
 ```bash
 unset FEATURE_GPU_ENABLED
 ```
@@ -31,17 +31,15 @@ terragrunt stack generate
 cd .terragrunt-stack/gpu
 terragrunt run --all destroy --non-interactive --no-stack-generate
 unset FEATURE_GPU_ENABLED
-```
-
-Then clean the stack, so your next `run --all` doesn't pick up the feature's old directory:
-```bash
 cd ../..
 terragrunt stack clean
 ```
 
+The last `terragrunt stack clean` removes the feature's directory, so your next `run --all` doesn't pick it up.
+
 ## Destroy the Feature in Prod
 
-Terratest destroys `staging` after each run, so `prod` is the only live environment to destroy. Do the same as in `dev`, from the root of your live fork:
+Do the same as in `dev`, from the root of your live fork:
 ```bash
 source .env
 cd live/prod/eks/stack
@@ -54,6 +52,8 @@ unset FEATURE_GPU_ENABLED
 cd ../..
 terragrunt stack clean
 ```
+
+Terratest destroys `staging` after each run. If a `staging` is still running, such as one you deployed yourself or one a cancelled run left behind, run the same commands from `live/staging/eks/stack`.
 
 ## Check the Feature Is Gone
 
