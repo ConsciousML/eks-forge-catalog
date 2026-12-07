@@ -12,7 +12,7 @@ First, set the toggle of each feature you want to `true` in your `.env` file, as
 export FEATURE_GPU_ENABLED=true
 ```
 
-To disable a feature, remove its line from your `.env` file and unset it in your shell, then run this guide and destroy the feature, as described in [Disable an Optional Feature](/docs/optional-features/disable-an-optional-feature/):
+To disable a feature, destroy it first, then remove its line from your `.env` file, unset it in your shell, and run this guide, as described in [Disable an Optional Feature](/docs/optional-features/disable-an-optional-feature/):
 ```bash
 unset FEATURE_GPU_ENABLED
 ```
