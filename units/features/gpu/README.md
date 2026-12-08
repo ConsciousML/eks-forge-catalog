@@ -26,7 +26,7 @@ The [`gpu` stack](../../../stacks/gpu/) groups these units. An environment's sta
 
 ## Scheduling a Pod on a GPU Node
 
-A pod needs the taint's toleration and a `nvidia.com/gpu` limit. A `karpenter.sh/capacity-type` nodeSelector picks the pool. AWS can reclaim `spot` nodes with a 2 minute notice. `on-demand` nodes cost more and are never reclaimed. Without the nodeSelector, the pod lands on either pool in no set order. Kubernetes has no GPU memory resource, so a minimum GPU memory is a node affinity on `karpenter.k8s.aws/instance-gpu-memory`, in MiB. Karpenter picks the cheapest allowed instance type matching it and the pod's CPU and memory requests.
+A pod needs the taint's toleration and a `nvidia.com/gpu` limit. A `karpenter.sh/capacity-type` nodeSelector picks the pool. AWS can reclaim `spot` nodes with a 2 minute notice. `on-demand` nodes cost more and are never reclaimed. Without the nodeSelector, Karpenter tries the spot pool first (equal-weight NodePools are ordered by name), and falls back to on-demand only when no spot instance can launch. Kubernetes has no GPU memory resource, so a minimum GPU memory is a node affinity on `karpenter.k8s.aws/instance-gpu-memory`, in MiB. Karpenter picks the cheapest allowed instance type matching it and the pod's CPU and memory requests.
 
 ```yaml
 spec:
