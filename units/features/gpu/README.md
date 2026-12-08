@@ -62,7 +62,7 @@ GPU memory per family in the stack's allowlist, as Karpenter labels it:
 | `g6e` | L40S | 45776 | 8.9 |
 | `g7e` | RTX PRO 6000 | 98304 | 12.0 |
 
-`WhenEmptyOrUnderutilized` consolidation can replace a node running a GPU pod with a cheaper one. A pod annotated `karpenter.sh/do-not-disrupt: "true"` blocks it.
+Karpenter's `spotToSpotConsolidation` feature gate is off, so `Underutilized` consolidation almost never replaces a busy spot GPU node: the savings come from deleting empty nodes. A pod annotated `karpenter.sh/do-not-disrupt: "true"` blocks consolidation, and delays drift and expiry by at most the pool's `terminationGracePeriod` (`1h`).
 
 ## Running the GPU Smoke Test
 
