@@ -26,7 +26,7 @@ The [`gpu` stack](../../../stacks/gpu/) groups these units. An environment's sta
 
 ## Scheduling a Pod on a GPU Node
 
-A pod needs the taint's toleration and a `nvidia.com/gpu` limit. A `karpenter.sh/capacity-type` nodeSelector picks the pool. AWS can reclaim `spot` nodes with a 2 minute notice. `on-demand` nodes cost more and are never reclaimed. Without the nodeSelector, the pod lands on either pool in no set order. Kubernetes has no GPU memory resource, so a minimum GPU memory is a node affinity on `karpenter.k8s.aws/instance-gpu-memory`, in MiB. Karpenter picks the cheapest allowed instance type matching it and the pod's CPU and memory requests.
+A pod needs the taint's toleration and a `nvidia.com/gpu` limit. A `karpenter.sh/capacity-type` nodeSelector picks the pool. AWS can reclaim `spot` nodes with a 2 minute notice. `on-demand` nodes cost more and are never reclaimed. Without the nodeSelector, Karpenter tries the spot pool first (equal-weight NodePools are ordered by name), and falls back to on-demand only when no spot instance can launch. Kubernetes has no GPU memory resource, so a minimum GPU memory is a node affinity on `karpenter.k8s.aws/instance-gpu-memory`, in MiB. Karpenter picks the cheapest allowed instance type matching it and the pod's CPU and memory requests.
 
 ```yaml
 spec:
@@ -62,7 +62,7 @@ GPU memory per family in the stack's allowlist, as Karpenter labels it:
 | `g6e` | L40S | 45776 | 8.9 |
 | `g7e` | RTX PRO 6000 | 98304 | 12.0 |
 
-`WhenEmptyOrUnderutilized` consolidation can replace a node running a GPU pod with a cheaper one. A pod annotated `karpenter.sh/do-not-disrupt: "true"` blocks it.
+Karpenter's `spotToSpotConsolidation` feature gate is off, so `Underutilized` consolidation almost never replaces a busy spot GPU node: the savings come from deleting empty nodes. A pod annotated `karpenter.sh/do-not-disrupt: "true"` blocks consolidation, and delays drift and expiry by at most the pool's `terminationGracePeriod` (`1h`).
 
 ## Running the GPU Smoke Test
 
