@@ -1249,6 +1249,7 @@ stack "gpu" {
     github_repo_name_catalog       = local.github_repo_name_catalog
     core_karpenter_iam_path        = unit.karpenter_iam.path
     core_karpenter_helm_path       = unit.karpenter_helm.path
+    core_vpc_endpoints_path        = unit.vpc_endpoints.path
     core_app_of_apps_path          = unit.argocd_app_of_apps.path
     app_of_apps_target_revision    = local.app_of_apps_target_revision
     app_of_apps_helm_chart_version = local.version_argocd_apps

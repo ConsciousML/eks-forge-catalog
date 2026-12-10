@@ -10,7 +10,8 @@ unit "ec2_node_class" {
     instance_store_policy = values.ec2_node_class_instance_store_policy
   }
 
-  # Applies after Karpenter's CRDs and node role, destroys before them.
+  # Applies after Karpenter's CRDs and node role. Destroys before them and the VPC endpoints, so
+  # Karpenter still reaches EC2 while it terminates its nodes.
   autoinclude {
     dependency "karpenter_iam" {
       config_path = values.core_karpenter_iam_path
@@ -22,6 +23,11 @@ unit "ec2_node_class" {
 
     dependency "karpenter_helm" {
       config_path  = values.core_karpenter_helm_path
+      skip_outputs = true
+    }
+
+    dependency "vpc_endpoints" {
+      config_path  = values.core_vpc_endpoints_path
       skip_outputs = true
     }
   }
