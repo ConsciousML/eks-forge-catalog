@@ -36,6 +36,12 @@ dependency "karpenter_helm" {
   skip_outputs = true
 }
 
+# Destroys first, so Karpenter still reaches EC2 while it terminates its nodes.
+dependency "vpc_endpoints" {
+  config_path  = "../../../../vpc/endpoints"
+  skip_outputs = true
+}
+
 inputs = {
   # cluster_name comes from provider_k8s_base.hcl.
   name = values.name

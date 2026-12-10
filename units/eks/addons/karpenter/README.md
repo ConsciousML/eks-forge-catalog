@@ -36,4 +36,5 @@ aws iam create-service-linked-role --aws-service-name spot.amazonaws.com || true
 - **[`units/eks/cluster`](../../cluster/)**: `iam` depends on it for the cluster name and to register the node role access entry. `helm` reads the cluster name
 - **[`units/eks/addons/prometheus_stack/crds`](../prometheus_stack/crds/)**: `helm` depends on it so the Prometheus Operator CRDs exist before Karpenter's own Helm release renders any `ServiceMonitor`
 - **[`units/eks/addons/cilium/cep_restart`](../cilium/cep_restart/)**: `helm` depends on it so Cilium is running, and pods created before it restarted, before any Karpenter node exists. `cilium-operator` removes the NodePools' startup taint, so it must never wait on a Karpenter node
+- **[`units/vpc/endpoints`](../../../vpc/endpoints/)**: `ec2_node_class` destroys before it. Karpenter reaches EC2 only through the endpoints, and terminates its nodes while `ec2_node_class` destroys
 - **[`units/vpc`](../../../vpc/vpc/)**: `ec2_node_class` requires subnets to carry the `karpenter.sh/discovery = <cluster-name>` tag (set via `private_subnet_tags` in the stack) so Karpenter can discover them when provisioning nodes

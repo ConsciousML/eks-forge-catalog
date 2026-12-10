@@ -80,4 +80,5 @@ A passing run logs `Test PASSED`.
 
 - **[`karpenter/iam`](../../eks/addons/karpenter/iam/)** (core): `ec2_node_class` reads the node IAM role name from it. The stack's `autoinclude` declares the dependency, from the `core_karpenter_iam_path` value
 - **[`karpenter/helm`](../../eks/addons/karpenter/helm/)** (core): `ec2_node_class` applies once Karpenter and its CRDs exist. The stack's `autoinclude` declares the dependency, from the `core_karpenter_helm_path` value
+- **[`vpc/endpoints`](../../vpc/endpoints/)** (core): `ec2_node_class` destroys before it. Karpenter reaches EC2 only through the endpoints, and terminates its nodes while `ec2_node_class` destroys. The stack's `autoinclude` declares the dependency, from the `core_vpc_endpoints_path` value
 - **[`argocd/app_of_apps`](../../eks/addons/argocd/app_of_apps/)** (core): `app_of_apps` applies once core's root app is Synced and Healthy. The stack's `autoinclude` declares the dependency, from the `core_app_of_apps_path` value
